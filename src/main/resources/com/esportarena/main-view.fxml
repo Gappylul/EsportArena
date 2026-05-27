@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.esportarena.controller.MainController"
+            styleClass="root-pane">
+
+    <top>
+        <VBox styleClass="header-box">
+            <Label text="Esport-Arena" styleClass="header-title"/>
+            <Label text="Bajnokság Eredménykövető Rendszer" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="0" style="-fx-background-color: #1a1a2e;">
+            <VBox styleClass="nav-panel" prefWidth="260" spacing="12">
+                <padding><Insets top="16" right="14" bottom="16" left="14"/></padding>
+
+                <Label text="SZŰRŐK" styleClass="section-title"/>
+                <Separator styleClass="separator"/>
+
+                <VBox spacing="4">
+                    <Label text="Ország:" styleClass="filter-label"/>
+                    <ComboBox fx:id="orszagSzuro" maxWidth="Infinity"
+                              styleClass="combo-filter"
+                              promptText="Válasszon országot..."/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label fx:id="minMeccsLabel" text="Min. meccsek: 0" styleClass="filter-label"/>
+                    <Slider fx:id="minMeccsSlider" styleClass="slider-filter"/>
+                </VBox>
+
+                <CheckBox fx:id="csakGyoztesek" text="Csak pozitív mérleggel"
+                          styleClass="check-filter"/>
+
+                <Button text="↺  Szűrők törlése" onAction="#szurokVisszaallitasa"
+                        maxWidth="Infinity" styleClass="btn-secondary"/>
+
+                <Separator styleClass="separator"/>
+
+                <Label text="CSAPATOK" styleClass="section-title"/>
+                <ListView fx:id="csapatLista" VBox.vgrow="ALWAYS"
+                          styleClass="csapat-lista"/>
+
+                <Separator styleClass="separator"/>
+
+                <Label text="EXPORT" styleClass="section-title"/>
+                <Button text="  Napi Összesítő" onAction="#napiJelentesGeneralas"
+                        maxWidth="Infinity" styleClass="btn-primary"/>
+                <Button text="  Csapat Export" onAction="#csapatExport"
+                        maxWidth="Infinity" styleClass="btn-primary"/>
+
+            </VBox>
+
+            <VBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" spacing="14"
+                  style="-fx-background-color: #1a1a2e;">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                <VBox styleClass="info-card" spacing="4">
+                    <Label fx:id="csapatNevLabel" text="—" styleClass="csapat-nev-nagy"/>
+                    <Label fx:id="orszagLabel"    text="—" styleClass="orszag-label"/>
+                </VBox>
+
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="34"/>
+                    </columnConstraints>
+
+                    <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Lejátszott" styleClass="stat-title"/>
+                        <Label fx:id="meccsekSzamaLabel" text="—" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card stat-card-green" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Győzelmek ✔" styleClass="stat-title"/>
+                        <Label fx:id="nyertLabel" text="—" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card stat-card-red" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="Vereségek ✖" styleClass="stat-title"/>
+                        <Label fx:id="veszitettLabel" text="—" styleClass="stat-value"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card stat-card-blue" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Átl. pontszerzés" styleClass="stat-title"/>
+                        <Label fx:id="atlagLabel" text="—" styleClass="stat-value-sm"/>
+                    </VBox>
+                    <VBox styleClass="stat-card stat-card-green" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Legjobb győzelem" styleClass="stat-title"/>
+                        <Label fx:id="gyozelemLabel" text="—" styleClass="stat-value-sm" wrapText="true"/>
+                    </VBox>
+                    <VBox styleClass="stat-card stat-card-red" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <Label text="Legnagyobb vereség" styleClass="stat-title"/>
+                        <Label fx:id="veresegLabel" text="—" styleClass="stat-value-sm" wrapText="true"/>
+                    </VBox>
+                </GridPane>
+
+                <VBox VBox.vgrow="ALWAYS" styleClass="table-card" spacing="8">
+                    <Label text="MECCSEK LISTÁJA" styleClass="section-title"/>
+                    <TableView fx:id="meccsTabla" VBox.vgrow="ALWAYS"
+                               styleClass="meccs-tabla">
+                        <columns>
+                            <TableColumn fx:id="colMeccsId"  text="Meccs ID"  prefWidth="90"/>
+                            <TableColumn fx:id="colEllenfél" text="Ellenfél"   prefWidth="200"/>
+                            <TableColumn fx:id="colEredmeny" text="Eredmény"   prefWidth="110"/>
+                            <TableColumn fx:id="colStatusz"  text="Státusz"    prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer-bar" spacing="30" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <Label text="ÖSSZESÍTÉS:" styleClass="footer-title"/>
+            <HBox spacing="6" alignment="CENTER">
+                <Label text="Csapatok:" styleClass="footer-label"/>
+                <Label fx:id="osszCsapatLabel" text="0" styleClass="footer-value"/>
+            </HBox>
+            <HBox spacing="6" alignment="CENTER">
+                <Label text="Meccsek:" styleClass="footer-label"/>
+                <Label fx:id="osszMeccsLabel" text="0" styleClass="footer-value"/>
+            </HBox>
+            <HBox spacing="6" alignment="CENTER">
+                <Label text="Nyert meccsek:" styleClass="footer-label"/>
+                <Label fx:id="osszNyertLabel" text="0" styleClass="footer-value"/>
+            </HBox>
+            <HBox spacing="6" alignment="CENTER">
+                <Label text="Legjobb csapat:" styleClass="footer-label"/>
+                <Label fx:id="legjobb1Label" text="—" styleClass="footer-value-highlight"/>
+            </HBox>
+        </HBox>
+    </bottom>
+
+</BorderPane>

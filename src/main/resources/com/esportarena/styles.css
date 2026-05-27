@@ -1,0 +1,325 @@
+.root-pane {
+    -fx-background-color: #1a1a2e;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.header-box {
+    -fx-background-color: #0f3460;
+    -fx-padding: 14 20 14 20;
+    -fx-spacing: 2;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.header-title {
+    -fx-text-fill: #e94560;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #8899bb;
+    -fx-font-size: 12px;
+}
+
+.nav-panel {
+    -fx-background-color: #16213e;
+    -fx-border-color: transparent #0f3460 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.section-title {
+    -fx-text-fill: #e94560;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.separator {
+    -fx-background-color: #2a3a5a;
+    -fx-pref-height: 1;
+}
+
+.filter-label {
+    -fx-text-fill: #8899bb;
+    -fx-font-size: 12px;
+}
+
+.combo-filter {
+    -fx-background-color: #0f3460;
+    -fx-border-color: #2a4080;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.combo-filter .cell {
+    -fx-text-fill: #dde6f0;
+}
+
+.combo-filter .list-cell {
+    -fx-text-fill: #dde6f0;
+    -fx-background-color: #0f3460;
+}
+
+.combo-filter .list-cell:hover {
+    -fx-background-color: #1a4a80;
+}
+
+.combo-filter .arrow {
+    -fx-background-color: #e94560;
+}
+
+.slider-filter .track {
+    -fx-background-color: #2a4080;
+    -fx-pref-height: 5;
+}
+
+.slider-filter .thumb {
+    -fx-background-color: #e94560;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+}
+
+.slider-filter .tick-label {
+    -fx-text-fill: #8899bb;
+    -fx-font-size: 10px;
+}
+
+.check-filter {
+    -fx-text-fill: #c0c8e0;
+    -fx-font-size: 12px;
+}
+
+.check-filter .box {
+    -fx-background-color: #0f3460;
+    -fx-border-color: #2a4080;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.check-filter:selected .box {
+    -fx-background-color: #e94560;
+    -fx-border-color: #e94560;
+}
+
+.check-filter:selected .mark {
+    -fx-background-color: white;
+}
+
+.csapat-lista {
+    -fx-background-color: #111e38;
+    -fx-border-color: #2a4080;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.csapat-lista .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #c0c8e0;
+    -fx-font-size: 12px;
+    -fx-padding: 7 10 7 10;
+}
+
+.csapat-lista .list-cell:hover {
+    -fx-background-color: #1a3060;
+}
+
+.csapat-lista .list-cell:selected {
+    -fx-background-color: #e94560;
+    -fx-text-fill: white;
+}
+
+.btn-primary {
+    -fx-background-color: #e94560;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #c73050;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #a02040;
+}
+
+.btn-secondary {
+    -fx-background-color: #1e3060;
+    -fx-text-fill: #8899bb;
+    -fx-font-size: 12px;
+    -fx-background-radius: 5;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #2a4080;
+    -fx-text-fill: #dde6f0;
+}
+
+.info-card {
+    -fx-background-color: #16213e;
+    -fx-background-radius: 6;
+    -fx-padding: 14 18 14 18;
+    -fx-border-color: #2a3a5a;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.csapat-nev-nagy {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.orszag-label {
+    -fx-text-fill: #8899bb;
+    -fx-font-size: 13px;
+}
+
+.stat-card {
+    -fx-background-color: #16213e;
+    -fx-background-radius: 6;
+    -fx-padding: 12 16 12 16;
+    -fx-spacing: 4;
+    -fx-border-color: #2a3a5a;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.stat-card-green {
+    -fx-border-color: #00b894;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 0 6 6 0;
+}
+
+.stat-card-red {
+    -fx-border-color: #e94560;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 0 6 6 0;
+}
+
+.stat-card-blue {
+    -fx-border-color: #0984e3;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 0 6 6 0;
+}
+
+.stat-title {
+    -fx-text-fill: #8899bb;
+    -fx-font-size: 11px;
+}
+
+.stat-value {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.stat-value-sm {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.table-card {
+    -fx-background-color: #16213e;
+    -fx-background-radius: 6;
+    -fx-padding: 14 16 14 16;
+    -fx-border-color: #2a3a5a;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.meccs-tabla {
+    -fx-background-color: #111e38;
+    -fx-border-color: #2a4080;
+}
+
+.meccs-tabla .column-header-background {
+    -fx-background-color: #0f3460;
+}
+
+.meccs-tabla .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 36;
+}
+
+.meccs-tabla .column-header .label {
+    -fx-text-fill: #e94560;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.meccs-tabla .table-row-cell {
+    -fx-background-color: #111e38;
+    -fx-border-color: transparent transparent #1e2e4a transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.meccs-tabla .table-row-cell:odd {
+    -fx-background-color: #142040;
+}
+
+.meccs-tabla .table-row-cell:hover {
+    -fx-background-color: #1a3060;
+}
+
+.meccs-tabla .table-row-cell:selected {
+    -fx-background-color: #2a4080;
+}
+
+.meccs-tabla .table-cell {
+    -fx-text-fill: #c0c8e0;
+    -fx-font-size: 12px;
+    -fx-padding: 8 12 8 12;
+    -fx-border-color: transparent;
+}
+
+.cell-gyozelem {
+    -fx-text-fill: #00b894;
+    -fx-font-weight: bold;
+}
+
+.cell-vereseg {
+    -fx-text-fill: #e94560;
+    -fx-font-weight: bold;
+}
+
+.cell-dontetlet {
+    -fx-text-fill: #fdcb6e;
+    -fx-font-weight: bold;
+}
+
+.footer-bar {
+    -fx-background-color: #0f3460;
+    -fx-border-color: #2a4080 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-title {
+    -fx-text-fill: #e94560;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.footer-label {
+    -fx-text-fill: #8899bb;
+    -fx-font-size: 12px;
+}
+
+.footer-value {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.footer-value-highlight {
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}

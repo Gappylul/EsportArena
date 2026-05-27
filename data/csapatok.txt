@@ -1,0 +1,10 @@
+1;Neon Wolves;Magyarország
+2;Storm Riders;Németország
+3;Pixel Kings;Franciaország
+4;Iron Fist;Magyarország
+5;Shadow Legion;Lengyelország
+6;Arctic Blaze;Svédország
+7;Cyber Dragons;Dél-Korea
+8;Red Fury;Spanyolország
+9;Digital Storm;Magyarország
+10;Ghost Protocol;Egyesült Királyság
